@@ -1,0 +1,19 @@
+[package]
+name = "sahyadri-dhara"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Sahyadri Dhara — Post-Quantum Lattice-Based Proof of Folding (PoF) & O(1) Genesis-Anchored IVC"
+repository = "https://github.com/sahyadri-core/sahyadri-dhara"
+keywords = ["cryptography", "post-quantum", "lattice", "folding", "ivc"]
+categories = ["cryptography"]
+
+[dependencies]
+rayon = "1.10"
+sha3 = "0.10"
+blake3 = "1.5"
+
+[features]
+default = ["prover"]
+prover = []
+verifier-only = []

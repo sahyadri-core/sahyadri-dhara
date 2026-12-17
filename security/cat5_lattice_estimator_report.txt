@@ -1,0 +1,40 @@
+========================================================================
+SAHYADRI DHARA - OFFICIAL malb/lattice-estimator MODULE-SIS AUDIT
+========================================================================
+Ring degree D       = 54
+Modulus q           = 18446744069414584321 (2^64 - 2^32 + 1)
+Commitment rank k   = 16  =>  SIS dimension n = k*D = 864
+TERMINAL_NORM_BOUND = 16384 (2^14)
+========================================================================
+
+[0] NIST Category 5 Reference: Dilithium5_MSIS_WkUnf
+    Params: SISParameters(n=2048, q=8380417, length_bound=769537, m=4096, norm=+Infinity, tag='Dilithium5_MSIS_WkUnf')
+lattice  :: rop: ≈2^265.4, red: ≈2^265.4, sieve: ≈2^-332.2, β: 909, η: 909, ζ: 1, d: 4095, prob: 1, ↻: 1, tag: infinity
+    Rough (Core-SVP): {'lattice': rop: ≈2^265.4, red: ≈2^265.4, sieve: ≈2^-332.2, β: 909, η: 909, ζ: 1, d: 4095, prob: 1, ↻: 1, tag: infinity}
+
+[Dhara-Binding-Linf (2*B_term = 2^15)]
+    Params: SISParameters(n=864, q=18446744069414584321, length_bound=32768, m=65536, norm=+Infinity, tag=None)
+lattice  :: rop: ≈2^469.8, red: ≈2^469.8, sieve: ≈2^-332.2, β: 1609, η: 1609, ζ: 1, d: 65535, prob: 1, ↻: 1, tag: infinity
+    Rough (Core-SVP): {'lattice': rop: ≈2^469.8, red: ≈2^469.8, sieve: ≈2^-332.2, β: 1609, η: 1609, ζ: 1, d: 65535, prob: 1, ↻: 1, tag: infinity}
+    Full estimate: {'lattice': rop: ≈2^inf, tag: infinity}
+
+[Dhara-Binding-L2 (sqrt(m)*2*B_term)]
+    Params: SISParameters(n=864, q=18446744069414584321, length_bound=8388608, m=65536, norm=2, tag=None)
+lattice  :: rop: ≈2^383.4, red: ≈2^383.4, δ: 1.001659, β: 1313, d: 4808, tag: euclidean
+    Rough (Core-SVP): {'lattice': rop: ≈2^383.4, red: ≈2^383.4, δ: 1.001659, β: 1313, d: 4808, tag: euclidean}
+lattice  :: rop: ≈2^400.1, red: ≈2^400.1, δ: 1.001659, β: 1313, d: 4808, tag: euclidean
+    Full estimate: {'lattice': rop: ≈2^400.1, red: ≈2^400.1, δ: 1.001659, β: 1313, d: 4808, tag: euclidean}
+
+[Dhara-Slack-Linf (16*B_term)]
+    Params: SISParameters(n=864, q=18446744069414584321, length_bound=262144, m=65536, norm=+Infinity, tag=None)
+lattice  :: rop: ≈2^335.8, red: ≈2^335.8, sieve: ≈2^-332.2, β: 1150, η: 1150, ζ: 1, d: 65535, prob: 1, ↻: 1, tag: infinity
+    Rough (Core-SVP): {'lattice': rop: ≈2^335.8, red: ≈2^335.8, sieve: ≈2^-332.2, β: 1150, η: 1150, ζ: 1, d: 65535, prob: 1, ↻: 1, tag: infinity}
+    Full estimate: {'lattice': rop: ≈2^inf, tag: infinity}
+
+[Dhara-Slack-L2 (sqrt(m)*16*B_term)]
+    Params: SISParameters(n=864, q=18446744069414584321, length_bound=67108864, m=65536, norm=2, tag=None)
+lattice  :: rop: ≈2^278.0, red: ≈2^278.0, δ: 1.002121, β: 952, d: 4253, tag: euclidean
+    Rough (Core-SVP): {'lattice': rop: ≈2^278.0, red: ≈2^278.0, δ: 1.002121, β: 952, d: 4253, tag: euclidean}
+lattice  :: rop: ≈2^298.7, red: ≈2^298.7, δ: 1.002121, β: 952, d: 4253, tag: euclidean
+    Full estimate: {'lattice': rop: ≈2^298.7, red: ≈2^298.7, δ: 1.002121, β: 952, d: 4253, tag: euclidean}
+
