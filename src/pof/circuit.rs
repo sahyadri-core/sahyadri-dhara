@@ -464,7 +464,7 @@ fn alloc_digest<S: CircuitSink>(s: &mut S, val: Option<Digest>) -> [Var; 4] {
     std::array::from_fn(|i| s.alloc(|_| val.map_or(Fp::ZERO, |d| d[i])))
 }
 
-fn define_pose_circuit<S: CircuitSink>(
+fn define_pof_circuit<S: CircuitSink>(
     s: &mut S,
     max_changes: usize,
     witness: Option<&PofBlockWitness>,
@@ -571,7 +571,7 @@ pub struct PofCircuit {
 impl PofCircuit {
     pub fn compile(max_changes: usize) -> Self {
         let mut builder = StructBuilder::new();
-        define_pose_circuit(&mut builder, max_changes, None);
+        define_pof_circuit(&mut builder, max_changes, None);
         Self {
             max_changes,
             ccs: builder.build(),
@@ -580,7 +580,7 @@ impl PofCircuit {
 
     pub fn synthesize(&self, witness: &PofBlockWitness) -> Vec<Fp> {
         let mut filler = WitnessFiller::with_capacity(self.ccs.n);
-        define_pose_circuit(&mut filler, self.max_changes, Some(witness));
+        define_pof_circuit(&mut filler, self.max_changes, Some(witness));
         debug_assert_eq!(filler.z.len(), self.ccs.n);
         filler.z
     }
@@ -592,7 +592,7 @@ mod tests {
     use crate::merkle::{hash_account_state, zero_hashes, IndexedMerkleTree};
 
     #[test]
-    fn test_pose_circuit_valid_and_tamper_rejected() {
+    fn test_pof_circuit_valid_and_tamper_rejected() {
         let mut tree = IndexedMerkleTree::new();
         let sc_a = [11u8; 32];
         let sc_b = [22u8; 32];

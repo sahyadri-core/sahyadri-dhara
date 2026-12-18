@@ -1,4 +1,4 @@
-use crate::codec::{decode_accumulator, decode_pose_batch_packet, decode_pose_packet, decode_prover_accumulator, encode_accumulator, encode_pose_batch_packet, encode_pose_packet, encode_prover_accumulator};
+use crate::codec::{decode_accumulator, decode_pof_batch_packet, decode_pof_packet, decode_prover_accumulator, encode_accumulator, encode_pof_batch_packet, encode_pof_packet, encode_prover_accumulator};
 use crate::ivc::{prove_ivc_batch, verify_ivc_batch_bound};
 use crate::terminal::{prove_terminal, DharaTerminal};
 use rayon::prelude::*;
@@ -108,7 +108,7 @@ impl PofProver {
             self.acc.as_ref(),
             &self.params,
         )?;
-        let bytes = encode_pose_packet(&priv_comm, &proof);
+        let bytes = encode_pof_packet(&priv_comm, &proof);
         self.acc = Some(next_acc);
         Ok(bytes)
     }
@@ -157,7 +157,7 @@ impl PofProver {
             self.acc.as_ref(),
             &self.params,
         )?;
-        let bytes = encode_pose_batch_packet(&priv_comms, &proof);
+        let bytes = encode_pof_batch_packet(&priv_comms, &proof);
         self.acc = Some(next_acc);
         Ok(bytes)
     }
@@ -244,7 +244,7 @@ impl PofVerifier {
         packet_bytes: &[u8],
     ) -> Result<(), &'static str> {
         let pub_in = header_public_inputs(parent_root, new_root, daa_score, supply_delta);
-        let (priv_comm, proof) = decode_pose_packet(
+        let (priv_comm, proof) = decode_pof_packet(
             packet_bytes,
             &pub_in,
             &self.col0,
@@ -276,7 +276,7 @@ impl PofVerifier {
             .iter()
             .map(|&(p, n, daa, delta)| header_public_inputs(p, n, daa, delta))
             .collect();
-        let (priv_comms, proof) = decode_pose_batch_packet(
+        let (priv_comms, proof) = decode_pof_batch_packet(
             packet_bytes,
             &pub_inputs,
             &self.col0,
@@ -315,7 +315,7 @@ mod tests {
     }
 
     #[test]
-    fn test_pose_engine_wire_roundtrip_and_tamper() {
+    fn test_pof_engine_wire_roundtrip_and_tamper() {
         let mut prover = PofProver::new(2);
         let mut verifier = PofVerifier::new(2);
         let mut tree = IndexedMerkleTree::new();

@@ -333,7 +333,7 @@ fn fold_vec(vals: &mut Vec<Fp2>, r: Fp2) {
     vals.truncate(half);
 }
 
-fn run_pose_sumcheck(
+fn run_pof_sumcheck(
     mut eq_alpha: Vec<Fp2>,
     m0z_fp: Vec<Fp>,
     m1z_fp: Vec<Fp>,
@@ -793,7 +793,7 @@ pub fn prove_ivc_step(
         (None, None, Vec::new(), Fp2::ZERO, Fp2::ONE)
     };
 
-    let (point_prime, _final_eval, sumcheck_rounds) = run_pose_sumcheck(
+    let (point_prime, _final_eval, sumcheck_rounds) = run_pof_sumcheck(
         eq_alpha,
         m0z,
         m1z,
@@ -1036,7 +1036,7 @@ fn init_ivc_batch_transcript(
     (t, alpha, gamma, batch_beta)
 }
 
-fn run_pose_sumcheck_batch(
+fn run_pof_sumcheck_batch(
     mut eq_alpha: Vec<Fp2>,
     fresh_mats_fp: Vec<[Vec<Fp>; 4]>,
     mut eq_r: Option<Vec<Fp2>>,
@@ -1397,7 +1397,7 @@ pub fn prove_ivc_batch(
         (None, None, Vec::new(), Fp2::ZERO, Fp2::ONE)
     };
 
-    let (point_prime, _final_eval, sumcheck_rounds) = run_pose_sumcheck_batch(
+    let (point_prime, _final_eval, sumcheck_rounds) = run_pof_sumcheck_batch(
         eq_alpha,
         fresh_mats_fp,
         eq_r,
@@ -1720,7 +1720,7 @@ fn init_ivc_fs_transcript(
     (t, alpha, gamma)
 }
 
-fn run_pose_sumcheck_fs(
+fn run_pof_sumcheck_fs(
     mut eq_alpha: Vec<Fp2>,
     m0_fp: Vec<Fp>,
     m1_fp: Vec<Fp>,
@@ -2038,7 +2038,7 @@ pub fn prove_ivc_step_fs(
         (None, None, Vec::new(), Fp2::ZERO, Fp2::ONE)
     };
 
-    let (point_prime, _final_eval, sumcheck_rounds) = run_pose_sumcheck_fs(
+    let (point_prime, _final_eval, sumcheck_rounds) = run_pof_sumcheck_fs(
         eq_alpha,
         m0z,
         m1z,
@@ -2299,7 +2299,7 @@ fn init_ivc_batch_fs_transcript(
     (t, alpha, gamma)
 }
 
-fn run_pose_batch_sumcheck_fs(
+fn run_pof_batch_sumcheck_fs(
     mut eq_alpha: Vec<Fp2>,
     fresh_m_fp: Vec<[Vec<Fp>; 4]>,
     mut eq_r: Option<Vec<Fp2>>,
@@ -2646,7 +2646,7 @@ pub fn prove_ivc_batch_fs(
         (None, None, Vec::new(), Fp2::ZERO, Fp2::ONE)
     };
 
-    let (point_prime, _final_eval, sumcheck_rounds) = run_pose_batch_sumcheck_fs(
+    let (point_prime, _final_eval, sumcheck_rounds) = run_pof_batch_sumcheck_fs(
         eq_alpha,
         fresh_m_fp,
         eq_r,
@@ -3092,7 +3092,7 @@ pub fn prove_ivc_batch_r8(
         (None, None, Vec::new(), Fp2::ZERO, Fp2::ONE)
     };
 
-    let (point_prime, _final_eval, sumcheck_rounds) = run_pose_batch_sumcheck_fs(
+    let (point_prime, _final_eval, sumcheck_rounds) = run_pof_batch_sumcheck_fs(
         eq_alpha,
         fresh_m_fp,
         eq_r,
@@ -3438,7 +3438,7 @@ fn init_ivc_batch_r8_transcript_cfg(
     (t, alpha, gamma)
 }
 
-fn run_pose_batch_sumcheck_fs_cfg(
+fn run_pof_batch_sumcheck_fs_cfg(
     mut eq_alpha: Vec<Fp2>,
     fresh_m_fp: Vec<[Vec<Fp>; 4]>,
     mut eq_r: Option<Vec<Fp2>>,
@@ -3802,7 +3802,7 @@ pub fn prove_ivc_batch_r8_cfg(
         (None, None, Vec::new(), Fp2::ZERO, Fp2::ONE)
     };
 
-    let (point_prime, _final_eval, sumcheck_rounds) = run_pose_batch_sumcheck_fs_cfg(
+    let (point_prime, _final_eval, sumcheck_rounds) = run_pof_batch_sumcheck_fs_cfg(
         eq_alpha,
         fresh_m_fp,
         eq_r,
@@ -4039,7 +4039,7 @@ fn init_ivc_batch_r20_transcript_cfg(
     (t, alpha, gamma)
 }
 
-fn run_pose_batch_sumcheck_fs_b6(
+fn run_pof_batch_sumcheck_fs_b6(
     mut eq_alpha: Vec<Fp2>,
     fresh_m_fp: Vec<[Vec<Fp>; 4]>,
     mut eq_r: Option<Vec<Fp2>>,
@@ -4403,7 +4403,7 @@ pub fn prove_ivc_batch_r20_cfg(
         (None, None, Vec::new(), Fp2::ZERO, Fp2::ONE)
     };
 
-    let (point_prime, _final_eval, sumcheck_rounds) = run_pose_batch_sumcheck_fs_b6(
+    let (point_prime, _final_eval, sumcheck_rounds) = run_pof_batch_sumcheck_fs_b6(
         eq_alpha,
         fresh_m_fp,
         eq_r,
@@ -4668,7 +4668,7 @@ mod tests {
     use crate::pof::circuit::{PofAccountTransition, PofBlockWitness, PofCircuit};
 
     #[test]
-    fn test_three_block_pose_ivc_chain_and_tamper_rejection() {
+    fn test_three_block_pof_ivc_chain_and_tamper_rejection() {
         let circuit = PofCircuit::compile(1);
         let n_r = (circuit.ccs.n + D - 1) / D;
         let n_f = n_r * D;

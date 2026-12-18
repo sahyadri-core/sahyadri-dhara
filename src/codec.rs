@@ -88,7 +88,7 @@ fn write_ring_k(out: &mut Vec<u8>, r: &RingElemK) {
     }
 }
 
-pub fn encode_pose_packet(private_comm: &[RingElem], proof: &IvcStepProof) -> Vec<u8> {
+pub fn encode_pof_packet(private_comm: &[RingElem], proof: &IvcStepProof) -> Vec<u8> {
     let mut out = Vec::new();
     for r in private_comm {
         write_ring(&mut out, r);
@@ -121,7 +121,7 @@ pub fn encode_pose_packet(private_comm: &[RingElem], proof: &IvcStepProof) -> Ve
     out
 }
 
-pub fn decode_pose_packet(
+pub fn decode_pof_packet(
     bytes: &[u8],
     public_inputs: &[Fp],
     ajtai_col0: &[RingElem],
@@ -327,7 +327,7 @@ pub fn decode_prover_accumulator(bytes: &[u8]) -> Result<IvcAccumulator, &'stati
     Ok(IvcAccumulator { point, claims })
 }
 
-pub fn encode_pose_batch_packet(
+pub fn encode_pof_batch_packet(
     private_comms: &[Vec<RingElem>],
     proof: &IvcStepProof,
 ) -> Vec<u8> {
@@ -365,7 +365,7 @@ pub fn encode_pose_batch_packet(
     out
 }
 
-pub fn decode_pose_batch_packet(
+pub fn decode_pof_batch_packet(
     bytes: &[u8],
     public_inputs_batch: &[[Fp; crate::pof::circuit::PUBLIC_INPUT_LEN]],
     ajtai_col0: &[RingElem],
